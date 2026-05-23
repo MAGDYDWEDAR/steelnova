@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ستيل نوفا | STEEL NOVA - تصميم وتنفيذ الهاندريل الاستيل</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #f0f4f8;
+      color: #1e3a5f;
+      scroll-behavior: smooth;
+    }
+
+    /* شاشة الترحيب المنفصلة */
+    .welcome-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0f2b44, #1e3a5f);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      transition: opacity 0.8s ease;
+    }
+
+    .welcome-content {
+      text-align: center;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-logo {
+      width: 180px;
+      height: 180px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      box-shadow: 0 0 50px rgba(255,255,255,0.4);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 20px rgba(255,255,255,0.3); }
+      50% { transform: scale(1.05); box-shadow: 0 0 50px rgba(255,255,255,0.7); }
+      100% { transform: scale(1); box-shadow: 0 0 20px rgba(255,255,255,0.3); }
+    }
+
+    .welcome-logo img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .welcome-text {
+      margin-top: 2rem;
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* محتوى الموقع الرئيسي */
+    .main-content {
+      display: none;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255,255,255,0.98);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      padding: 0.5rem 2rem;
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-circle-nav {
+      width: 45px;
+      height: 45px;
+      background: #1e3a5f;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-circle-nav img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #1e3a5f;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1e3a5f;
+      transition: 0.3s;
+      padding: 8px 12px;
+      position: relative;
+    }
+
+    .nav-links a::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: #1e3a5f;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::before,
+    .nav-links a.active::before {
+      width: 100%;
+      left: 0;
+      right: auto;
+    }
+
+    .nav-links a:hover {
+      color: #2c5a8c;
+      transform: translateY(-2px);
+    }
+
+    .social-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+      text-decoration: none;
+      color: white;
+    }
+
+    .social-btn.facebook { background: #1877f2; }
+    .social-btn.whatsapp { background: #25D366; }
+    .social-btn.instagram { background: linear-gradient(45deg, #f09433, #d62976, #962fbf); }
+    .social-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #1e3a5f;
+    }
+
+    /* القائمة الجانبية */
+    .side-menu {
+      position: fixed;
+      top: 0;
+      right: -280px;
+      width: 280px;
+      height: 100%;
+      background: white;
+      box-shadow: -2px 0 15px rgba(0,0,0,0.1);
+      z-index: 1000;
+      transition: right 0.3s ease;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .side-menu.open { right: 0; }
+    .side-menu .close-menu { font-size: 1.5rem; cursor: pointer; text-align: left; color: #1e3a5f; }
+    .side-menu a { text-decoration: none; font-size: 1.1rem; font-weight: 600; color: #1e3a5f; padding: 10px 0; border-bottom: 1px solid #e0e8f0; transition: 0.3s; }
+    .side-menu a:hover { color: #2c5a8c; padding-right: 10px; }
+    .side-menu .social-side { display: flex; gap: 15px; margin-top: 1rem; justify-content: center; }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+      display: none;
+    }
+    .overlay.active { display: block; }
+
+    @media (max-width: 768px) {
+      .nav-links, .social-buttons { display: none; }
+      .menu-toggle { display: block; }
+      .navbar { padding: 0.8rem 1rem; }
+    }
+
+    /* Hero Section مع الغلاف */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://i.ibb.co/S4JkLC0M/596612092-122096367471163436-5949001875223856699-n.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 10rem 2rem 4rem 2rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin: 0.5rem 0;
+      color: white;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.95);
+      max-width: 700px;
+      margin: 1rem auto;
+      font-size: 1.2rem;
+      text-shadow: 0 1px 5px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 7rem 1rem 2rem 1rem; }
+      .hero h1 { font-size: 1.8rem; }
+    }
+
+    /* Container */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+      color: #1e3a5f;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      right: 0;
+      width: 70px;
+      height: 4px;
+      background: #1e3a5f;
+      border-radius: 5px;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 1px solid #d0e0f0;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 35px rgba(30, 58, 95, 0.15);
+    }
+
+    .product-img {
+      height: 250px;
+      background: #f0f4f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .product-card:hover .product-img img { transform: scale(1.05); }
+
+    .product-info { padding: 1.2rem; text-align: center; }
+    .product-info h3 { font-weight: 800; margin-bottom: 0.5rem; color: #1e3a5f; font-size: 1.3rem; }
+
+    .calc-btn {
+      background: #1e3a5f;
+      border: none;
+      color: white;
+      padding: 0.7rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      margin-top: 12px;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+    }
+
+    .calc-btn:hover { background: #2c5a8c; transform: scale(1.02); }
+
+    /* Modal الطلب السريع */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+
+    .modal-content {
+      background: white;
+      max-width: 500px;
+      width: 90%;
+      border-radius: 2rem;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 0.5rem;
+      color: #1e3a5f;
+    }
+
+    .modal-content .shape-name {
+      color: #2c5a8c;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .modal-content input,
+    .modal-content textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 2px solid #d0e0f0;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .modal-content textarea {
+      border-radius: 20px;
+      resize: vertical;
+    }
+
+    .modal-content input:focus,
+    .modal-content textarea:focus {
+      outline: none;
+      border-color: #1e3a5f;
+    }
+
+    .modal-content button {
+      background: #25D366;
+      border: none;
+      padding: 14px;
+      border-radius: 40px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1rem;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .modal-content button:hover {
+      background: #128C7E;
+      transform: scale(1.02);
+    }
+
+    .close-modal {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #999;
+    }
+
+    .close-modal:hover { color: #1e3a5f; }
+
+    /* Testimonials */
+    .testimonial-grid { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .testi-card { background: white; padding: 1.5rem; border-radius: 1.5rem; width: 300px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid #d0e0f0; }
+    .testi-card:hover { transform: translateY(-5px); }
+    .testi-card i.fa-star { color: #f4c542; margin: 0 2px; }
+
+    /* Partners */
+    .partners-logos { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; }
+    .partner-badge { background: white; padding: 0.8rem 1.8rem; border-radius: 60px; font-weight: 600; color: #1e3a5f; border: 1px solid #d0e0f0; transition: 0.3s; }
+    .partner-badge:hover { transform: translateY(-3px); border-color: #1e3a5f; }
+
+    /* Lead Form - البوتم السفلي */
+    .lead-form-section {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      margin-top: 1rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      border: 1px solid #d0e0f0;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .form-grid input,
+    .form-grid textarea {
+      padding: 14px 20px;
+      border-radius: 50px;
+      border: 2px solid #d0e0f0;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+    }
+
+    .form-grid input:focus,
+    .form-grid textarea:focus {
+      outline: none;
+      border-color: #1e3a5f;
+    }
+
+    .form-grid textarea {
+      border-radius: 25px;
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .submit-wa-btn {
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 60px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .submit-wa-btn:hover {
+      transform: scale(1.02);
+      background: #128C7E;
+    }
+
+    /* Chatbot */
+    .chatbot-icon {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #1e3a5f;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      z-index: 1500;
+      transition: 0.3s;
+    }
+    .chatbot-icon:hover { transform: scale(1.1); }
+    .chatbot-icon i { font-size: 2rem; color: white; }
+
+    .chat-window {
+      position: fixed;
+      bottom: 100px;
+      right: 25px;
+      width: 380px;
+      max-width: calc(100vw - 50px);
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      display: none;
+      flex-direction: column;
+      z-index: 1600;
+      overflow: hidden;
+      direction: rtl;
+    }
+
+    .chat-header { background: #1e3a5f; color: white; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+    .chat-body { height: 350px; overflow-y: auto; padding: 15px; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; }
+    .chat-input-area { display: flex; border-top: 1px solid #e0e8f0; }
+    .chat-input-area input { flex: 1; border: none; padding: 12px; font-family: 'Cairo', sans-serif; }
+    .chat-input-area button { background: #1e3a5f; border: none; color: white; padding: 0 15px; cursor: pointer; }
+    .msg-bot, .msg-user { max-width: 85%; padding: 10px 14px; border-radius: 18px; margin: 4px 0; }
+    .msg-bot { background: #e0e8f0; align-self: flex-start; color: #1e3a5f; }
+    .msg-user { background: #1e3a5f; color: white; align-self: flex-end; }
+    .quick-btns { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; background: white; border-top: 1px solid #e0e8f0; }
+    .quick-btn { background: #f0f4f8; padding: 6px 14px; border-radius: 30px; font-size: 0.8rem; cursor: pointer; transition: 0.2s; border: 1px solid #d0e0f0; color: #1e3a5f; }
+    .quick-btn:hover { background: #1e3a5f; color: white; }
+
+    footer { background: #1e3a5f; color: white; text-align: center; padding: 2rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+
+<!-- شاشة الترحيب المنفصلة -->
+<div class="welcome-screen" id="welcomeScreen">
+  <div class="welcome-content">
+    <div class="welcome-logo">
+      <img src="https://i.ibb.co/Y4mKQSHG/595083209-122096367675163436-3814577493256700393-n-1.jpg" alt="STEEL NOVA Logo" onerror="this.src='https://placehold.co/150x150/1e3a5f/white?text=SN'">
+    </div>
+    <div class="welcome-text">
+      ✨ أهلاً بك في استيل نوفا ✨
+    </div>
+  </div>
+</div>
+
+<!-- محتوى الموقع الرئيسي -->
+<div class="main-content" id="mainContent">
+  <!-- Navbar -->
+  <div class="navbar" id="navbar">
+    <div class="logo-area">
+      <div class="logo-circle-nav">
+        <img src="https://i.ibb.co/Y4mKQSHG/595083209-122096367675163436-3814577493256700393-n-1.jpg" alt="LOGO" onerror="this.src='https://placehold.co/45x45/1e3a5f/white?text=S'">
+      </div>
+      <div class="brand-text">STEEL NOVA</div>
+    </div>
+    
+    <div class="nav-links">
+      <a href="#products">الأقسام</a>
+      <a href="#testimonials">آراء العملاء</a>
+      <a href="#partners">المشاريع الهندسية</a>
+      <a href="#lead">طلب عرض سعر</a>
+    </div>
+    
+    <div class="social-buttons">
+      <a href="https://www.facebook.com/steellnovaa?locale=ar_AR" target="_blank" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://wa.me/201274162072" target="_blank" class="social-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" target="_blank" class="social-btn instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+    
+    <div class="menu-toggle" id="menuToggle">
+      <i class="fas fa-bars"></i>
+    </div>
+  </div>
+  
+  <!-- القائمة الجانبية -->
+  <div class="overlay" id="overlay"></div>
+  <div class="side-menu" id="sideMenu">
+    <div class="close-menu" id="closeMenu"><i class="fas fa-times"></i></div>
+    <a href="#products">الأقسام</a>
+    <a href="#testimonials">آراء العملاء</a>
+    <a href="#partners">المشاريع الهندسية</a>
+    <a href="#lead">طلب عرض سعر</a>
+    <div class="social-side">
+      <a href="https://www.facebook.com/steellnovaa?locale=ar_AR" target="_blank" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://wa.me/201274162072" target="_blank" class="social-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" target="_blank" class="social-btn instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1>STEELNOVA — Elevate Every Step</h1>
+    <p>متخصصون في تصميم وتنفيذ السلالم - الدرابزين - الزجاج - الاستنلس بأعلى جودة. حلول عصرية واحترافية للمنازل، الشقق، الشركات، والمهندسين.</p>
+  </div>
+
+  <!-- Products Section -->
+  <div class="container" id="products">
+    <h2 class="section-title">🛠️ أشكال الهاندريل المتاحة</h2>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+
+  <!-- Testimonials Section -->
+  <div class="container" id="testimonials">
+    <h2 class="section-title">💬 آراء عملائنا</h2>
+    <div class="testimonial-grid">
+      <div class="testi-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>"تنفيذ رائع وجودة استثنائية، أشكال حديثة جداً."</p><strong>- مهندس أحمد</strong></div>
+      <div class="testi-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>"تعامل محترف وسعر منافس، أنصح بالتعامل معهم."</p><strong>- نورهان علي</strong></div>
+      <div class="testi-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><p>"التصميم زاد من قيمة المكان، شكراً ستيل نوفا."</p><strong>- عبدالله مصطفى</strong></div>
+    </div>
+  </div>
+
+  <!-- Partners Section -->
+  <div class="container" id="partners">
+    <h2 class="section-title">🏗️ أهم الموقع الهندسية</h2>
+    <div class="partners-logos">
+      <div class="partner-badge">🔹 مكتب استشارات العمران</div>
+      <div class="partner-badge">🔹 هندسة المستقبل</div>
+      <div class="partner-badge">🔹 مجموعة الخبراء المعماريين</div>
+      <div class="partner-badge">🔹 شركة الدار للمقاولات</div>
+      <div class="partner-badge">🔹 استوديو التصميم الحديث</div>
+    </div>
+  </div>
+
+  <!-- Lead Form Section - البوتم السفلي -->
+  <div class="container" id="lead">
+    <div class="lead-form-section">
+      <h2 class="section-title" style="margin-top: 0;">📋 اطلب عرض السعر الآن</h2>
+      <form id="leadForm">
+        <div class="form-grid">
+          <input type="text" id="fullname" placeholder="الاسم الكامل" required>
+          <input type="tel" id="phone" placeholder="رقم الهاتف" required>
+          <input type="text" id="address" placeholder="العنوان" required>
+          <textarea rows="3" id="notes" placeholder="الملاحظات (النوع، الشكل المطلوب، العدد...)"></textarea>
+          <button type="submit" class="submit-wa-btn">
+            <i class="fab fa-whatsapp"></i> إرسال الطلب عبر واتساب
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 STEEL NOVA - نخبة من التصاميم الفولاذية | جميع الحقوق محفوظة</p>
+    <p style="margin-top: 10px; font-size: 0.9rem;">خامة 304 | خبرة أكثر من 12 عام | أشكال متعددة حسب الطلب</p>
+  </footer>
+</div>
+
+<!-- Modal الطلب السريع -->
+<div id="orderModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" id="closeModalBtn">&times;</span>
+    <h3>📏 طلب حجز هاندريل</h3>
+    <div class="shape-name" id="modalShapeName"></div>
+    
+    <input type="number" id="modalMeters" placeholder="عدد الأمتار المطلوبة" min="1" step="1">
+    <input type="text" id="modalAddress" placeholder="العنوان بالكامل">
+    <input type="tel" id="modalPhone" placeholder="رقم الهاتف">
+    <textarea rows="2" id="modalNotes" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+    
+    <button id="sendOrderToWhatsApp">
+      <i class="fab fa-whatsapp"></i> إرسال الطلب عبر واتساب
+    </button>
+  </div>
+</div>
+
+<script>
+  // منتجات الموقع
+  const productsData = [
+    { name: "شكل 5 خط", img: "https://i.ibb.co/q34WjXvn/43.jpg" },
+    { name: "شكل 7 خط", img: "https://i.ibb.co/gM7dxBQc/Whats-App-Image-2026-04-02-at-9-57-51-PM.jpg" },
+    { name: "شكل ذهبي", img: "https://i.ibb.co/wr6GCsqY/Whats-App-Image-2026-04-02-at-9-57-52-PM.jpg" },
+    { name: "شكل عروسه", img: "https://i.ibb.co/xtKpJpf7/Whats-App-Image-2026-04-02-at-9-58-20-PM.jpg" },
+    { name: "شكل 9 خط", img: "https://i.ibb.co/7dKCZrw1/Whats-App-Image-2026-04-02-at-9-58-21-PM.jpg" },
+    { name: "شكل 10 خط", img: "https://i.ibb.co/60hTvwsJ/Whats-App-Image-2026-04-02-at-9-58-23-PM.jpg" },
+    { name: "شكل 11 خط", img: "https://i.ibb.co/NX4GpNr/Whats-App-Image-2026-04-02-at-9-58-24-PM.jpg" },
+    { name: "شكل 12 خط", img: "https://i.ibb.co/NdCsV2dg/Whats-App-Image-2026-04-02-at-9-58-25-PM.jpg" },
+    { name: "شكل 13 خط", img: "https://i.ibb.co/nsczzRGt/Whats-App-Image-2026-04-02-at-9-58-26-PM.jpg" },
+    { name: "شكل ساده", img: "https://i.ibb.co/TDp5g2xq/Whats-App-Image-2026-04-02-at-9-58-28-PM.jpg" },
+    { name: "فوق الساده", img: "https://i.ibb.co/Y7gy7rrX/Whats-App-Image-2026-04-02-at-10-02-15-PM.jpg" },
+    { name: "شكل فضي", img: "https://i.ibb.co/dJPQR28z/Whats-App-Image-2026-04-02-at-10-02-25-PM-1.jpg" },
+    { name: "شكل منور", img: "https://i.ibb.co/gMs8S9gr/Whats-App-Image-2026-04-02-at-10-02-26-PM-2.jpg" },
+    { name: "شكل 18 خط", img: "https://i.ibb.co/wh6GPK8n/Whats-App-Image-2026-04-02-at-10-02-26-PM-3.jpg" }
+  ];
+
+  let selectedProduct = null;
+
+  function buildProductsGrid() {
+    const grid = document.getElementById('productsGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    
+    productsData.forEach(product => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div class="product-img"><img src="${product.img}" alt="${product.name}" loading="lazy" onerror="this.src='https://placehold.co/400x300/1e3a5f/white?text=STEEL'"></div>
+        <div class="product-info"><h3>${product.name}</h3><button class="calc-btn" data-product-name="${product.name}"><i class="fas fa-ruler-combined"></i> احسب الأمتار</button></div>
+      `;
+      grid.appendChild(card);
+    });
+    
+    document.querySelectorAll('.calc-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        selectedProduct = this.getAttribute('data-product-name');
+        document.getElementById('modalShapeName').innerHTML = `🎯 الشكل: <strong>${selectedProduct}</strong>`;
+        document.getElementById('orderModal').style.display = 'flex';
+      });
+    });
+  }
+
+  // Modal elements
+  const modal = document.getElementById('orderModal');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  
+  if (closeModalBtn) closeModalBtn.onclick = () => modal.style.display = 'none';
+  window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+
+  // إرسال الطلب السريع مباشرة للواتساب
+  const sendOrderBtn = document.getElementById('sendOrderToWhatsApp');
+  if (sendOrderBtn) {
+    sendOrderBtn.addEventListener('click', function() {
+      const meters = document.getElementById('modalMeters').value.trim();
+      const address = document.getElementById('modalAddress').value.trim();
+      const phone = document.getElementById('modalPhone').value.trim();
+      const notes = document.getElementById('modalNotes').value.trim();
+      
+      if (!meters) { alert("يرجى إدخال عدد الأمتار المطلوبة"); return; }
+      if (!address) { alert("يرجى إدخال العنوان"); return; }
+      if (!phone) { alert("يرجى إدخال رقم الهاتف"); return; }
+      
+      const metersNum = parseFloat(meters);
+      if (isNaN(metersNum) || metersNum < 1) { alert("يرجى إدخال عدد أمتار صحيح"); return; }
+      
+      let message = `مرحباً ستيل نوفا 🌟\n\n🛠️ طلب حجز هاندريل جديد\n📐 الشكل: ${selectedProduct}\n📏 عدد الأمتار: ${metersNum} متر\n📍 العنوان: ${address}\n📞 رقم الهاتف: ${phone}`;
+      if (notes) message += `\n📝 ملاحظات: ${notes}`;
+      message += `\n\nيرجى التواصل معي لتأكيد الطلب وعرض السعر.`;
+      
+      window.open('https://wa.me/201274162072?text=' + encodeURIComponent(message), '_blank');
+      
+      modal.style.display = 'none';
+      document.getElementById('modalMeters').value = '';
+      document.getElementById('modalAddress').value = '';
+      document.getElementById('modalPhone').value = '';
+      document.getElementById('modalNotes').value = '';
+    });
+  }
+
+  // Lead Form السفلي
+  const leadForm = document.getElementById('leadForm');
+  if (leadForm) {
+    leadForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('fullname').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+      
+      if (!name || !phone) { alert("يرجى إدخال الاسم ورقم الهاتف"); return; }
+      
+      let message = `مرحباً ستيل نوفا 🌟\n\n📋 طلب عرض سعر جديد\nالاسم: ${name}\nرقم الجوال: ${phone}\nالعنوان: ${address || "غير محدد"}`;
+      if (notes) message += `\nالملاحظات:\n${notes}`;
+      message += `\n\nأود الحصول على عرض سعر للهاندريل الاستيل.`;
+      
+      window.open('https://wa.me/201274162072?text=' + encodeURIComponent(message), '_blank');
+      leadForm.reset();
+    });
+  }
+
+  // Chatbot
+  function getBotResponse(msg) {
+    const m = msg.toLowerCase();
+    if (m.includes('الخامه')) return "⭐ خامة 304 ستانلس ستيل مقاوم للصدأ";
+    if (m.includes('الخبره')) return "🏆 خبرة أكثر من 12 عام";
+    if (m.includes('الاشكال')) return "🎨 جميع الأشكال في قسم الأقسام (14 تصميم)";
+    if (m.includes('تواصل')) return "📞 واتساب 01274162072 | فيسبوك steellnovaa";
+    return "🤖 اسأل عن: الخامه، الخبره، الاشكال، التواصل";
+  }
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Side menu
+  const menuToggle = document.getElementById('menuToggle');
+  const sideMenu = document.getElementById('sideMenu');
+  const overlay = document.getElementById('overlay');
+  const closeMenu = document.getElementById('closeMenu');
+  
+  if (menuToggle) menuToggle.onclick = () => { sideMenu.classList.add('open'); overlay.classList.add('active'); };
+  if (closeMenu) closeMenu.onclick = () => { sideMenu.classList.remove('open'); overlay.classList.remove('active'); };
+  if (overlay) overlay.onclick = () => { sideMenu.classList.remove('open'); overlay.classList.remove('active'); };
+
+  // Welcome screen
+  setTimeout(() => {
+    const ws = document.getElementById('welcomeScreen');
+    const mc = document.getElementById('mainContent');
+    if (ws && mc) {
+      ws.style.opacity = '0';
+      setTimeout(() => { ws.style.display = 'none'; mc.style.display = 'block'; }, 800);
+    }
+  }, 2500);
+
+  // Initialize
+  document.addEventListener('DOMContentLoaded', function() {
+    buildProductsGrid();
+    
+    // Add chatbot
+    const chatbotHTML = `<div class="chatbot-icon" id="chatbotIcon"><i class="fas fa-robot"></i></div><div class="chat-window" id="chatWindow"><div class="chat-header"><span>🤖 مساعد استيل نوفا</span><span id="closeChatBtn" style="cursor:pointer;">✖</span></div><div class="chat-body" id="chatBody"></div><div class="quick-btns"><div class="quick-btn" data-question="الخامه">الخامه</div><div class="quick-btn" data-question="الخبره">الخبره</div><div class="quick-btn" data-question="الاشكال">الاشكال</div><div class="quick-btn" data-question="تواصل">تواصل</div></div><div class="chat-input-area"><input type="text" id="chatInput" placeholder="اكتب سؤالك..."><button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button></div></div>`;
+    document.body.insertAdjacentHTML('beforeend', chatbotHTML);
+    
+    const chatbotIcon = document.getElementById('chatbotIcon');
+    const chatWindow = document.getElementById('chatWindow');
+    const chatBody = document.getElementById('chatBody');
+    const chatInput = document.getElementById('chatInput');
+    const sendChatBtn = document.getElementById('sendChatBtn');
+    const closeChatBtn = document.getElementById('closeChatBtn');
+    
+    function appendMsg(sender, text) {
+      const div = document.createElement('div');
+      div.className = sender === 'bot' ? 'msg-bot' : 'msg-user';
+      div.textContent = text;
+      if (chatBody) {
+        chatBody.appendChild(div);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }
+    }
+    
+    function sendMsg() {
+      const msg = chatInput.value.trim();
+      if (!msg) return;
+      appendMsg('user', msg);
+      chatInput.value = '';
+      setTimeout(() => appendMsg('bot', getBotResponse(msg)), 400);
+    }
+    
+    if (chatbotIcon) chatbotIcon.onclick = () => { if (chatWindow) chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex'; };
+    if (closeChatBtn) closeChatBtn.onclick = () => { if (chatWindow) chatWindow.style.display = 'none'; };
+    if (sendChatBtn) sendChatBtn.onclick = sendMsg;
+    if (chatInput) chatInput.onkeypress = (e) => { if (e.key === 'Enter') sendMsg(); };
+    
+    document.querySelectorAll('.quick-btn').forEach(btn => {
+      btn.onclick = () => {
+        const q = btn.getAttribute('data-question');
+        appendMsg('user', q);
+        setTimeout(() => appendMsg('bot', getBotResponse(q)), 300);
+      };
+    });
+    
+    setTimeout(() => { if (chatBody && chatBody.children.length === 0) appendMsg('bot', '✨ أهلاً! اسأل عن الخامه، الخبره، الاشكال، أو التواصل'); }, 500);
+  });
+</script>
+</body>
+</html>
